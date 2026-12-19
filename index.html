@@ -1,16 +1,833 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>My CI/CD Website</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090b13">
+    <title>Ankit Chaudhari | Developer Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #090b13;
+            color: #f1f5f9;
+            line-height: 1.7;
+        }
+
+        ::selection {
+            background: #a78bfa;
+            color: #090b13;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            border-bottom: 1px solid #ffffff12;
+            background: #090b13e8;
+            backdrop-filter: blur(15px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #a78bfa;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        nav a {
+            color: #a1a1b5;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #a78bfa;
+        }
+
+        .hero {
+            min-height: 88vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            padding: 80px 10%;
+            background:
+                radial-gradient(
+                    ellipse at 80% 40%,
+                    #6d28d92b,
+                    transparent 50%
+                ),
+                radial-gradient(
+                    ellipse at 10% 90%,
+                    #0891b21a,
+                    transparent 45%
+                );
+        }
+
+        .hero-content {
+            max-width: 720px;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid #34d39935;
+            background: #34d3990c;
+            color: #34d399;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        .dot {
+            height: 8px;
+            width: 8px;
+            background: #34d399;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #34d399;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        .intro {
+            font-size: 22px;
+            color: #b4b4c5;
+        }
+
+        h1 {
+            font-size: clamp(48px, 7vw, 92px);
+            line-height: 1.05;
+            margin: 15px 0 22px;
+            letter-spacing: -4px;
+            background: linear-gradient(
+                110deg,
+                #ffffff,
+                #a78bfa,
+                #67e8f9
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .role {
+            color: #a78bfa;
+            font-size: clamp(18px, 3vw, 25px);
+            font-weight: 600;
+        }
+
+        .description {
+            color: #9ca3af;
+            font-size: 17px;
+            max-width: 570px;
+            margin: 22px 0 32px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn {
+            padding: 13px 25px;
+            display: inline-block;
+            border-radius: 9px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .primary {
+            background: linear-gradient(
+                135deg,
+                #7c3aed,
+                #4f46e5
+            );
+            box-shadow: 0 4px 25px #7c3aed30;
+            color: white;
+        }
+
+        .secondary {
+            border: 1px solid #ffffff25;
+            background: #ffffff06;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px #7c3aed40;
+        }
+
+        .terminal {
+            flex: 0 1 450px;
+            min-width: 310px;
+            border: 1px solid #ffffff20;
+            border-radius: 18px;
+            background: #10121f;
+            box-shadow: 0 30px 90px #00000065;
+            overflow: hidden;
+            transform: rotate(2deg);
+            transition: 0.4s;
+        }
+
+        .terminal:hover {
+            transform: rotate(0deg) translateY(-5px);
+        }
+
+        .terminal-header {
+            padding: 17px 20px;
+            background: #191b2b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .circle {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+        }
+
+        .red { background: #ff5f57; }
+        .yellow { background: #febc2e; }
+        .green { background: #28c840; }
+
+        .filename {
+            color: #8b8ba4;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+
+        pre {
+            padding: 30px 24px;
+            font-family: Consolas, monospace;
+            font-size: 13px;
+            line-height: 2;
+            overflow-x: auto;
+            color: #e2e8f0;
+        }
+
+        .purple { color: #c4b5fd; }
+        .cyan { color: #67e8f9; }
+        .string { color: #86efac; }
+        .comment { color: #64748b; }
+
+        section {
+            padding: 95px 10%;
+            scroll-margin-top: 75px;
+        }
+
+        .section-label {
+            color: #a78bfa;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: clamp(32px, 5vw, 48px);
+            letter-spacing: -1.5px;
+            margin-bottom: 20px;
+        }
+
+        .section-description {
+            color: #9ca3af;
+            max-width: 680px;
+            margin-bottom: 35px;
+        }
+
+        .about {
+            background: #0d0f1a;
+            border-top: 1px solid #ffffff09;
+            border-bottom: 1px solid #ffffff09;
+        }
+
+        .about p {
+            max-width: 850px;
+            color: #9ca3af;
+            font-size: 17px;
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            color: #c4b5fd;
+            font-weight: 600;
+        }
+
+        .skills-grid,
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(240px, 1fr)
+            );
+            gap: 20px;
+        }
+
+        .card {
+            background: linear-gradient(
+                145deg,
+                #141624,
+                #0e101b
+            );
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #ffffff10;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            border-color: #8b5cf680;
+            box-shadow: 0 15px 45px #00000040;
+        }
+
+        .card-icon {
+            height: 48px;
+            width: 48px;
+            display: grid;
+            place-items: center;
+            font-size: 24px;
+            background: #8b5cf618;
+            border: 1px solid #8b5cf630;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #9ca3af;
+            font-size: 14px;
+        }
+
+        .tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 22px;
+        }
+
+        .tag {
+            color: #c4b5fd;
+            background: #8b5cf610;
+            border: 1px solid #8b5cf625;
+            padding: 4px 12px;
+            font-size: 12px;
+            border-radius: 20px;
+        }
+
+        .projects {
+            background: #0d0f1a;
+        }
+
+        .project-link {
+            color: #a78bfa;
+            display: inline-block;
+            margin-top: 22px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .pipeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 35px;
+            padding: 30px;
+            background: #10121f;
+            border: 1px solid #ffffff12;
+            border-radius: 16px;
+        }
+
+        .pipeline-step {
+            flex: 1;
+            min-width: 95px;
+            text-align: center;
+        }
+
+        .pipeline-step span {
+            display: block;
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .pipeline-step p {
+            font-size: 14px;
+        }
+
+        .arrow {
+            color: #6366f1;
+            font-size: 22px;
+        }
+
+        .contact {
+            text-align: center;
+            background: radial-gradient(
+                ellipse at center,
+                #6d28d920,
+                transparent 70%
+            );
+        }
+
+        .contact p {
+            color: #9ca3af;
+            margin: 10px auto 30px;
+            max-width: 550px;
+        }
+
+        footer {
+            border-top: 1px solid #ffffff12;
+            text-align: center;
+            padding: 28px 20px;
+            color: #777d91;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+                padding-top: 65px;
+            }
+
+            .terminal {
+                width: 100%;
+                max-width: 500px;
+                flex: auto;
+                transform: none;
+                min-width: 0;
+            }
+
+            nav {
+                padding: 18px 5%;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            section {
+                padding: 65px 7%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav ul {
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            h1 {
+                letter-spacing: -2px;
+            }
+
+            .arrow {
+                display: none;
+            }
+
+            .pipeline-step {
+                flex-basis: 40%;
+                padding: 10px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>Welcome to Ankit's Website</h1>
+    <nav>
+        <a href="#" class="logo">AC.</a>
 
-    <p>My first website deployed using CI/CD.</p>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Connect</a></li>
+        </ul>
+    </nav>
 
-    <p>Deployment using GitHub Actions.</p>
+    <header class="hero">
+        <div class="hero-content">
+
+            <div class="status">
+                <span class="dot"></span>
+                Open to learning and opportunities
+            </div>
+
+            <p class="intro">Hello, I'm</p>
+
+            <h1>Ankit<br>Chaudhari.</h1>
+
+            <p class="role">
+                Software Developer &amp; Engineering Student
+            </p>
+
+            <p class="description">
+                Passionate about building software, exploring
+                cloud technologies and solving real-world
+                problems through code.
+            </p>
+
+            <div class="buttons">
+                <a href="#projects" class="btn primary">
+                    Explore My Work &rarr;
+                </a>
+
+                <a href="https://github.com/Ankit592006"
+                   class="btn secondary"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View GitHub
+                </a>
+            </div>
+
+        </div>
+
+        <div class="terminal">
+            <div class="terminal-header">
+                <span class="circle red"></span>
+                <span class="circle yellow"></span>
+                <span class="circle green"></span>
+                <span class="filename">Developer.java</span>
+            </div>
+
+            <pre><span class="comment">// A developer's journey</span>
+
+<span class="purple">class</span> <span class="cyan">Developer</span> {
+
+  String name = <span class="string">"Ankit"</span>;
+  String passion = <span class="string">"Technology"</span>;
+
+  String[] interests = {
+    <span class="string">"Java"</span>,
+    <span class="string">"Cloud Computing"</span>,
+    <span class="string">"DevOps"</span>
+  };
+
+  <span class="purple">void</span> <span class="cyan">grow</span>() {
+    learn();
+    build();
+    improve();
+    repeat();
+  }
+}</pre>
+        </div>
+
+    </header>
+
+    <section id="about" class="about">
+
+        <div class="section-label">About me</div>
+
+        <h2>Turning curiosity into code.</h2>
+
+        <p>
+            I'm Ankit Chaudhari, a software engineering
+            student interested in programming, backend
+            development, cloud computing and modern
+            software development practices.
+        </p>
+
+        <p>
+            I believe the best way to learn technology
+            is through
+            <span class="highlight">hands-on projects</span>,
+            experimentation and solving practical problems.
+        </p>
+
+        <p>
+            Currently exploring Java, AWS, Git, GitHub
+            and automated CI/CD pipelines.
+        </p>
+
+    </section>
+
+    <section id="skills">
+
+        <div class="section-label">Technical skills</div>
+
+        <h2>My technology stack.</h2>
+
+        <p class="section-description">
+            Technologies and tools I work with and
+            continue to explore.
+        </p>
+
+        <div class="skills-grid">
+
+            <article class="card">
+                <div class="card-icon">☕</div>
+                <h3>Java Development</h3>
+                <p>
+                    Object-oriented programming, core Java,
+                    collections and backend development.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">🐍</div>
+                <h3>Python</h3>
+                <p>
+                    Programming, problem-solving,
+                    scripting and automation.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">☁️</div>
+                <h3>Cloud Computing</h3>
+                <p>
+                    AWS EC2, S3, IAM, VPC,
+                    load balancing and auto scaling.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">⚙️</div>
+                <h3>DevOps &amp; CI/CD</h3>
+                <p>
+                    Git, GitHub Actions, version control,
+                    automated builds and deployments.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">🌐</div>
+                <h3>Web Development</h3>
+                <p>
+                    HTML, CSS, responsive interfaces
+                    and modern web applications.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">🧠</div>
+                <h3>Problem Solving</h3>
+                <p>
+                    Data structures, algorithms and
+                    logical programming.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+    <section id="projects" class="projects">
+
+        <div class="section-label">Personal projects</div>
+
+        <h2>Learning by building.</h2>
+
+        <div class="projects-grid">
+
+            <article class="card">
+                <div class="card-icon">🧮</div>
+
+                <h3>Java Calculator</h3>
+
+                <p>
+                    A Java calculator with arithmetic
+                    operations, automated tests and
+                    a GitHub Actions CI workflow.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Java</span>
+                    <span class="tag">Testing</span>
+                    <span class="tag">CI</span>
+                </div>
+
+                <a class="project-link"
+                   href="https://github.com/Ankit592006/gith"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View repository &rarr;
+                </a>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">🚀</div>
+
+                <h3>Automated Portfolio</h3>
+
+                <p>
+                    A responsive portfolio website designed
+                    to be published through an automated
+                    GitHub Pages deployment pipeline.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">CI/CD</span>
+                </div>
+
+                <a class="project-link"
+                   href="https://github.com/Ankit592006/gith"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View source code &rarr;
+                </a>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">☁️</div>
+
+                <h3>AWS Cloud Labs</h3>
+
+                <p>
+                    Hands-on cloud exercises involving
+                    virtual networks, compute instances,
+                    storage and cloud infrastructure.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">AWS</span>
+                    <span class="tag">EC2</span>
+                    <span class="tag">VPC</span>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <section>
+
+        <div class="section-label">Development workflow</div>
+
+        <h2>From code to deployment.</h2>
+
+        <p class="section-description">
+            My GitHub Actions deployment workflow connects
+            version control, automated testing and hosting.
+        </p>
+
+        <div class="pipeline">
+
+            <div class="pipeline-step">
+                <span>💻</span>
+                <p>Write Code</p>
+            </div>
+
+            <div class="arrow">&rarr;</div>
+
+            <div class="pipeline-step">
+                <span>🔀</span>
+                <p>Git Push</p>
+            </div>
+
+            <div class="arrow">&rarr;</div>
+
+            <div class="pipeline-step">
+                <span>🧪</span>
+                <p>Test</p>
+            </div>
+
+            <div class="arrow">&rarr;</div>
+
+            <div class="pipeline-step">
+                <span>📦</span>
+                <p>Build</p>
+            </div>
+
+            <div class="arrow">&rarr;</div>
+
+            <div class="pipeline-step">
+                <span>🌍</span>
+                <p>Deploy</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="contact" class="contact">
+
+        <div class="section-label">Let's connect</div>
+
+        <h2>Let's build something together.</h2>
+
+        <p>
+            Interested in technology, innovative ideas,
+            collaborative projects or software development?
+            Let's connect and create something meaningful.
+        </p>
+
+        <a href="https://github.com/Ankit592006"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn primary">
+            Connect on GitHub &rarr;
+        </a>
+
+    </section>
+
+    <footer>
+        <p>
+            &copy; <span id="year">2026</span> Ankit Chaudhari.
+            Designed with curiosity. Built with code.
+        </p>
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
 
 </body>
 </html>
